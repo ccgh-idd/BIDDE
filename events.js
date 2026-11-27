@@ -64,6 +64,40 @@ const EVENTS_DATA = {
       "place": "Charité - Universitätsmedizin Berlin"
     },
     {
+      "month": "February",
+      "year": 2027,
+      "training": {
+        "title": "tbc",
+        "instructors": "tbc"
+      },
+      "seminar": [
+        {
+          "topic": "tbc",
+          "speaker": "tbc"
+        },
+        {
+          "topic": "tbc",
+          "speaker": "tbc"
+        }
+      ],
+      "place": "Charité - Universitätsmedizin Berlin"
+    },
+    {
+      "month": "March",
+      "year": 2027,
+      "training": {
+        "title": "tbc",
+        "instructors": "tbc"
+      },
+      "seminar": [
+        {
+          "topic": "tbc",
+          "speaker": "Benjamin Singer"
+        }
+      ],
+      "place": "Charité - Universitätsmedizin Berlin"
+    },
+    {
       "month": "July",
       "year": 2026,
       "training": {
