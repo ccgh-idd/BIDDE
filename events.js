@@ -30,7 +30,8 @@ const EVENTS_DATA = {
       "year": 2026,
       "training": {
         "title": "IDD career pathways and opportunities",
-        "instructors": "Berit Lange, Finlay Campbell, Frank Sandmann, Stefan Scholz, Zoe Ingram & Stefanie Althoff"
+        "instructors": "Berit Lange, Finlay Campbell, Frank Sandmann, Stefan Scholz, Zoe Ingram & Stefanie Althoff",
+        "link": "https://bidde.ccgh-idd.de/2026-12-08_career_pathways_BIDDE.pdf"
       },
       "seminar": [
         {
