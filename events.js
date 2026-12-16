@@ -48,8 +48,8 @@ const EVENTS_DATA = {
       "month": "January",
       "year": 2027,
       "training": {
-        "title": "using AI Skills for ID modelling / Collaborative coding in github / STAN",
-        "instructors": "tbc"
+        "title": "AI skills for IDD - why, where, howto and what",
+        "instructors": "Billy Quilty"
       },
       "seminar": [
         {
