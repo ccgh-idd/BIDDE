@@ -340,13 +340,6 @@ main {
   stroke-width: 2;
 }
 
-/* Partner outside Berlin: hollow dot */
-.map-dots circle.remote {
-  fill: var(--surface);
-  stroke: var(--red);
-  stroke-width: 3;
-}
-
 .institution-nodes {
   position: absolute;
   inset: 0;
@@ -643,7 +636,7 @@ h2.reveal.in::after { animation: draw-line 850ms ease-out calc(var(--d, 0ms) + 3
 .berlin-map.in .map-dots circle { animation: dot-in 550ms ease-out calc(var(--i) * 150ms) backwards; }
 .berlin-map.in .map-leaders line { animation: leader-in 600ms ease-out calc(1100ms + var(--i) * 110ms) backwards; }
 .berlin-map.in .inst-node { animation: fade 550ms ease-out calc(1500ms + var(--i) * 110ms) backwards; }
-.berlin-map.in .map-pulses circle { animation: pulse 8s ease-out calc(3200ms + var(--i) * 1000ms) infinite; }
+.berlin-map.in .map-pulses circle { animation: pulse 7s ease-out calc(3200ms + var(--i) * 1000ms) infinite; }
 
 @keyframes dot-in {
   from { opacity: 0; transform: scale(0); }
