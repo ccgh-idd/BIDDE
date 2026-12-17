@@ -72,8 +72,8 @@ const EVENTS_DATA = {
       },
       "seminar": [
         {
-          "topic": "tbc",
-          "speaker": "tbc"
+          "topic": "The potential impact of a widespread influenza vaccination in German children",
+          "speaker": "Frank Sandmann"
         },
         {
           "topic": "tbc",
