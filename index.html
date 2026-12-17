@@ -17,13 +17,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3.0">
+  <link rel="stylesheet" href="styles.css?v=3.1">
   <script src="events.js?v=1.4"></script>
   <script src="vendor/d3-array.v3.2.4.min.js"></script>
   <script src="vendor/d3-geo.v3.1.1.min.js"></script>
   <script src="vendor/d3-selection.v3.0.0.min.js"></script>
   <script src="berlin-data.js?v=1" defer></script>
-  <script src="berlin-map.js?v=2" defer></script>
+  <script src="berlin-map.js?v=3" defer></script>
 </head>
 
 <body>
@@ -156,6 +156,32 @@
       lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
     });
 
+    // ===== Reveal on scroll (styles in styles.css, "Motion") =====
+    const canAnimate = 'IntersectionObserver' in window &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /**
+     * Run the entrance of each matching element once, when it scrolls into view.
+     * Elements that arrive together are staggered.
+     */
+    function revealOnScroll(selector, waitingClass = 'reveal', threshold = 0) {
+      if (!canAnimate) return;
+      const observer = new IntersectionObserver(entries => {
+        entries.filter(entry => entry.isIntersecting).forEach((entry, i) => {
+          entry.target.style.setProperty('--d', `${Math.min(i, 6) * 80}ms`);
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold, rootMargin: '0px 0px -40px 0px' });
+      document.querySelectorAll(selector).forEach(el => {
+        el.classList.add(waitingClass);
+        observer.observe(el);
+      });
+    }
+
+    revealOnScroll('.section h2, .about-text p, .contact-text, .contact-logos-box');
+    revealOnScroll('#berlin-map', 'build', 0.3);
+
     // ===== Event Management =====
     
     /**
@@ -277,6 +303,8 @@
       upcomingContainer.innerHTML = upcomingEvents.map(e => buildEventCard(e)).join('');
       pastContainer.innerHTML = pastEvents.map((e, idx) => buildEventCard(e, idx >= 8)).join('');
 
+      revealOnScroll('.event-card:not(.older-event)');
+
       // Setup show-more button
       setupShowMoreButton();
     }
@@ -287,6 +315,8 @@
     function setupShowMoreButton() {
       const showMoreBtn = document.getElementById("show-more-past-events");
       const olderEvents = document.querySelectorAll(".older-event");
+
+      olderEvents.forEach((event, i) => event.style.setProperty('--d', `${Math.min(i, 12) * 50}ms`));
 
       if (showMoreBtn && olderEvents.length > 0) {
         showMoreBtn.addEventListener("click", function () {

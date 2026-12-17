@@ -277,9 +277,9 @@ main {
   text-decoration-color: currentColor;
 }
 
-/* Key phrases: weight only, no colour wash */
+/* Key phrases: bold, with a soft marker stroke along the lower part of the text */
 .section mark {
-  background: none;
+  background: linear-gradient(#d3dde9, #d3dde9) no-repeat 0 88% / 100% 38%;
   color: inherit;
   font-weight: 600;
 }
@@ -588,13 +588,78 @@ main {
   display: none !important;
 }
 
-.older-event {
-  animation: fadeIn 200ms ease-out both;
+/* ===== Motion =====
+   The script adds .reveal (waiting) and then .in (on screen), so without the
+   script everything is simply visible. --d is the stagger delay. Animations fill
+   "backwards" only, so hover transforms work again once they have finished. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: none; }
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+@keyframes draw-line {
+  from { transform: scaleX(0); }
+}
+
+@keyframes marker {
+  from { background-size: 0% 38%; }
+}
+
+.hero h1 { animation: rise 700ms ease-out backwards; }
+.hero-tagline { animation: rise 700ms ease-out 200ms backwards; }
+
+.hero h1::after,
+.section h2::after { transform-origin: left; }
+.hero h1::after { animation: draw-line 600ms ease-out 500ms backwards; }
+
+.reveal:not(.in) { opacity: 0; }
+.reveal.in { animation: rise 550ms ease-out var(--d, 0ms) backwards; }
+h2.reveal.in::after { animation: draw-line 600ms ease-out calc(var(--d, 0ms) + 250ms) backwards; }
+.reveal.in mark { animation: marker 700ms ease-out calc(var(--d, 0ms) + 400ms) backwards; }
+
+.older-event { animation: rise 350ms ease-out var(--d, 0ms) backwards; }
+
+/* Map: dots one by one, then leader lines, then labels. --i is the institution's index. */
+.map-dots circle,
+.map-pulses circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.map-pulses circle {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 1.5;
+  opacity: 0;
+}
+
+.berlin-map.build:not(.in) :is(.map-dots circle, .map-leaders line, .inst-node) { opacity: 0; }
+.berlin-map.in .map-dots circle { animation: dot-in 400ms ease-out calc(var(--i) * 110ms) backwards; }
+.berlin-map.in .map-leaders line { animation: leader-in 450ms ease-out calc(800ms + var(--i) * 80ms) backwards; }
+.berlin-map.in .inst-node { animation: fade 400ms ease-out calc(1100ms + var(--i) * 80ms) backwards; }
+.berlin-map.in .map-pulses circle { animation: pulse 6s ease-out calc(2500ms + var(--i) * 850ms) infinite; }
+
+@keyframes dot-in {
+  from { opacity: 0; transform: scale(0); }
+}
+
+@keyframes leader-in {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+
+/* The ring spreads in the first third of the cycle, then rests */
+@keyframes pulse {
+  0% { opacity: 0.45; transform: scale(1); }
+  35%, 100% { opacity: 0; transform: scale(4); }
+}
+
+@media print {
+  .reveal:not(.in),
+  .berlin-map.build:not(.in) :is(.map-dots circle, .map-leaders line, .inst-node) { opacity: 1; }
 }
 
 /* ===== Contact & footer ===== */

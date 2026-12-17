@@ -50,10 +50,17 @@ const institutions = [
     });
     svg.append('g').attr('class', 'map-leaders')
         .selectAll('line').data(points).join('line')
-        .attr('x1', d => d.x).attr('y1', d => d.y).attr('x2', d => d.lx).attr('y2', d => d.ly);
+        .attr('x1', d => d.x).attr('y1', d => d.y).attr('x2', d => d.lx).attr('y2', d => d.ly)
+        .attr('pathLength', 1)  // lets the CSS draw each line from 0 to 1
+        .style('--i', (d, i) => i);
+    svg.append('g').attr('class', 'map-pulses')
+        .selectAll('circle').data(points).join('circle')
+        .attr('cx', d => d.x).attr('cy', d => d.y).attr('r', 7)
+        .style('--i', (d, i) => i);
     svg.append('g').attr('class', 'map-dots')
         .selectAll('circle').data(points).join('circle')
-        .attr('cx', d => d.x).attr('cy', d => d.y).attr('r', 7);
+        .attr('cx', d => d.x).attr('cy', d => d.y).attr('r', 7)
+        .style('--i', (d, i) => i);
 
     // Labels are HTML links so they stay readable and clickable at any size
     d3.select(box).append('div')
@@ -68,5 +75,6 @@ const institutions = [
         .attr('title', d => d.title)
         .style('left', d => `${(d.lx / W * 100).toFixed(2)}%`)
         .style('top', d => `${(d.ly / H * 100).toFixed(2)}%`)
+        .style('--i', (d, i) => i)
         .text(d => d.name);
 })();
