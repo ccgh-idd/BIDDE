@@ -57,8 +57,8 @@ const EVENTS_DATA = {
           "speaker": "Sten de Schrijver"
         },
         {
-          "topic": "tbc",
-          "speaker": "tbc"
+          "topic": "Factors that shape the utility of modelling evidence for decision-making",
+          "speaker": "Clara Roebl"
         }
       ],
       "place": "Charité - Universitätsmedizin Berlin"
@@ -76,8 +76,8 @@ const EVENTS_DATA = {
           "speaker": "Frank Sandmann"
         },
         {
-          "topic": "tbc",
-          "speaker": "tbc"
+          "topic": "Learning by doing, AI skills to learn (modelling) on the fly",
+          "speaker": "Lukas Hemmers-Pauly"
         }
       ],
       "place": "Charité - Universitätsmedizin Berlin"

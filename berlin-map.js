@@ -2,7 +2,8 @@
 // Districts, rivers, canals and lakes come from berlin.json (OpenStreetMap data, simplified).
 // To add an institution, add a line below with its coordinates. "label" moves the label away from the dot,
 // in map units (the map is 1000 wide and 860 tall); "side" hangs the label to the right ("start") or left ("end")
-// of the end of its leader line.
+// of the end of its leader line. For a partner outside Berlin, give "at" (a spot in map units beyond the city
+// boundary) instead of coordinates; it gets a hollow dot.
 const institutions = [
     { name: "Charité", title: "Charité – Universitätsmedizin Berlin", url: "https://www.charite.de/en/", lat: 52.5262, lon: 13.3769, label: [47, -195], side: "start" },
     { name: "MPI Infection Biology", title: "Max Planck Institute for Infection Biology", url: "https://www.mpiib-berlin.mpg.de/", lat: 52.5266, lon: 13.3786, label: [124, -99], side: "start" },
@@ -10,7 +11,8 @@ const institutions = [
     { name: "HU Berlin", title: "Humboldt-Universität zu Berlin", url: "https://www.hu-berlin.de/", lat: 52.5178, lon: 13.3936, label: [184, -30], side: "start" },
     { name: "WHO Pandemic Hub", title: "WHO Hub for Pandemic and Epidemic Intelligence", url: "https://pandemichub.who.int/", lat: 52.5025, lon: 13.4106, label: [130, 30], side: "start" },
     { name: "TU Berlin", title: "Technische Universität Berlin", url: "https://www.tu.berlin/", lat: 52.5125, lon: 13.3266, label: [-113, 53], side: "end" },
-    { name: "FU Berlin", title: "Freie Universität Berlin", url: "https://www.fu-berlin.de/", lat: 52.4506, lon: 13.2876, label: [-78, 91], side: "end" }
+    { name: "FU Berlin", title: "Freie Universität Berlin", url: "https://www.fu-berlin.de/", lat: 52.4506, lon: 13.2876, label: [-78, 91], side: "end" },
+    { name: "Bocconi University, Milan ↙", title: "Bocconi University, Milan (outside the map)", url: "https://www.unibocconi.it/en", at: [215, 800], label: [45, 0], side: "start" }
 ];
 
 (async function drawBerlinMap() {
@@ -45,7 +47,7 @@ const institutions = [
         .attr('class', d => d.properties.kind).attr('d', path);
 
     const points = institutions.map(inst => {
-        const [x, y] = projection([inst.lon, inst.lat]);
+        const [x, y] = inst.at || projection([inst.lon, inst.lat]);
         return { ...inst, x, y, lx: x + inst.label[0], ly: y + inst.label[1] };
     });
     svg.append('g').attr('class', 'map-leaders')
@@ -60,6 +62,7 @@ const institutions = [
     svg.append('g').attr('class', 'map-dots')
         .selectAll('circle').data(points).join('circle')
         .attr('cx', d => d.x).attr('cy', d => d.y).attr('r', 7)
+        .classed('remote', d => Boolean(d.at))
         .style('--i', (d, i) => i);
 
     // Labels are HTML links so they stay readable and clickable at any size
