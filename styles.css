@@ -277,9 +277,9 @@ main {
   text-decoration-color: currentColor;
 }
 
-/* Key phrases: bold, with a soft marker stroke along the lower part of the text */
+/* Key phrases: weight only, no colour wash */
 .section mark {
-  background: linear-gradient(#d3dde9, #d3dde9) no-repeat 0 88% / 100% 38%;
+  background: none;
   color: inherit;
   font-weight: 600;
 }
@@ -604,23 +604,19 @@ main {
   from { transform: scaleX(0); }
 }
 
-@keyframes marker {
-  from { background-size: 0% 38%; }
-}
-
-.hero h1 { animation: rise 700ms ease-out backwards; }
-.hero-tagline { animation: rise 700ms ease-out 200ms backwards; }
+.hero h1 { animation: rise 1000ms ease-out backwards; }
+.hero-tagline { animation: rise 1000ms ease-out 300ms backwards; }
 
 .hero h1::after,
 .section h2::after { transform-origin: left; }
-.hero h1::after { animation: draw-line 600ms ease-out 500ms backwards; }
+.hero h1::after { animation: draw-line 850ms ease-out 700ms backwards; }
 
 .reveal:not(.in) { opacity: 0; }
-.reveal.in { animation: rise 550ms ease-out var(--d, 0ms) backwards; }
-h2.reveal.in::after { animation: draw-line 600ms ease-out calc(var(--d, 0ms) + 250ms) backwards; }
-.reveal.in mark { animation: marker 700ms ease-out calc(var(--d, 0ms) + 400ms) backwards; }
+.reveal.in { animation: rise 800ms ease-out var(--d, 0ms) backwards; }
+.event-card.reveal.in { animation-duration: 1100ms; }
+h2.reveal.in::after { animation: draw-line 850ms ease-out calc(var(--d, 0ms) + 350ms) backwards; }
 
-.older-event { animation: rise 350ms ease-out var(--d, 0ms) backwards; }
+.older-event { animation: rise 800ms ease-out var(--d, 0ms) backwards; }
 
 /* Map: dots one by one, then leader lines, then labels. --i is the institution's index. */
 .map-dots circle,
@@ -637,10 +633,10 @@ h2.reveal.in::after { animation: draw-line 600ms ease-out calc(var(--d, 0ms) + 2
 }
 
 .berlin-map.build:not(.in) :is(.map-dots circle, .map-leaders line, .inst-node) { opacity: 0; }
-.berlin-map.in .map-dots circle { animation: dot-in 400ms ease-out calc(var(--i) * 110ms) backwards; }
-.berlin-map.in .map-leaders line { animation: leader-in 450ms ease-out calc(800ms + var(--i) * 80ms) backwards; }
-.berlin-map.in .inst-node { animation: fade 400ms ease-out calc(1100ms + var(--i) * 80ms) backwards; }
-.berlin-map.in .map-pulses circle { animation: pulse 6s ease-out calc(2500ms + var(--i) * 850ms) infinite; }
+.berlin-map.in .map-dots circle { animation: dot-in 550ms ease-out calc(var(--i) * 150ms) backwards; }
+.berlin-map.in .map-leaders line { animation: leader-in 600ms ease-out calc(1100ms + var(--i) * 110ms) backwards; }
+.berlin-map.in .inst-node { animation: fade 550ms ease-out calc(1500ms + var(--i) * 110ms) backwards; }
+.berlin-map.in .map-pulses circle { animation: pulse 7s ease-out calc(3200ms + var(--i) * 1000ms) infinite; }
 
 @keyframes dot-in {
   from { opacity: 0; transform: scale(0); }

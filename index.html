@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3.1">
+  <link rel="stylesheet" href="styles.css?v=3.2">
   <script src="events.js?v=1.4"></script>
   <script src="vendor/d3-array.v3.2.4.min.js"></script>
   <script src="vendor/d3-geo.v3.1.1.min.js"></script>
@@ -168,7 +168,7 @@
       if (!canAnimate) return;
       const observer = new IntersectionObserver(entries => {
         entries.filter(entry => entry.isIntersecting).forEach((entry, i) => {
-          entry.target.style.setProperty('--d', `${Math.min(i, 6) * 80}ms`);
+          entry.target.style.setProperty('--d', `${Math.min(i, 6) * 130}ms`);
           entry.target.classList.add('in');
           observer.unobserve(entry.target);
         });
@@ -316,7 +316,7 @@
       const showMoreBtn = document.getElementById("show-more-past-events");
       const olderEvents = document.querySelectorAll(".older-event");
 
-      olderEvents.forEach((event, i) => event.style.setProperty('--d', `${Math.min(i, 12) * 50}ms`));
+      olderEvents.forEach((event, i) => event.style.setProperty('--d', `${Math.min(i, 12) * 90}ms`));
 
       if (showMoreBtn && olderEvents.length > 0) {
         showMoreBtn.addEventListener("click", function () {
